@@ -349,6 +349,7 @@ const sectors = [
   { id: "education",    label: "Education & Jobs",      icon: "🎓" },
   { id: "utilities",    label: "Utilities",             icon: "⚡" },
   { id: "welfare",      label: "Welfare & Health",      icon: "🏥" },
+  { id: "insurance",    label: "Insurance",             icon: "🛡️" },
 ];
 
 const sectorLabels = {
@@ -360,6 +361,7 @@ const sectorLabels = {
   "education":    { label: "Education & Employment",     icon: "🎓" },
   "utilities":    { label: "Utilities",                  icon: "⚡" },
   "welfare":      { label: "Welfare & Health",           icon: "🏥" },
+  "insurance":    { label: "Insurance",                  icon: "🛡️" },
 };
 
 const services = [
@@ -442,6 +444,22 @@ const services = [
   { name:"TN PICME (Pregnancy)", desc:"Track maternal and child health records through pregnancy", url:"https://picme.tn.gov.in/", icon:"👶", tag:"tn", cat:"welfare" },
   { name:"National Social Assistance", desc:"Old age, widow and disability pension scheme — beneficiary status", url:"https://nsap.nic.in/", icon:"🧓", tag:"in", cat:"welfare" },
   { name:"PM Ujjwala Yojana", desc:"Free LPG connection scheme for rural and deprived households", url:"https://pmuy.gov.in/", icon:"🍳", tag:"in", cat:"welfare" },
+
+  // INSURANCE
+  { name:"LIC (Life Insurance Corp)", desc:"Buy LIC policies, pay premium, check policy status and claims", url:"https://licindia.in/", icon:"🛡️", tag:"in", cat:"insurance" },
+  { name:"PM Jeevan Jyoti Bima (PMJJBY)", desc:"₹2 lakh life insurance at ₹436/year for bank account holders", url:"https://jansuraksha.gov.in/Forms-PMJJBY.aspx", icon:"💚", tag:"in", cat:"insurance" },
+  { name:"PM Suraksha Bima (PMSBY)", desc:"Accidental death & disability cover at just ₹20/year per person", url:"https://jansuraksha.gov.in/Forms-PMSBY.aspx", icon:"🦺", tag:"in", cat:"insurance" },
+  { name:"Atal Pension Yojana (APY)", desc:"Government-backed pension scheme for unorganised sector workers", url:"https://npscra.nsdl.co.in/scheme-details.php", icon:"👴", tag:"in", cat:"insurance" },
+  { name:"PM Fasal Bima (Crop Insurance)", desc:"Pradhan Mantri Fasal Bima Yojana — crop insurance for farmers", url:"https://pmfby.gov.in/", icon:"🌾", tag:"in", cat:"insurance" },
+  { name:"Ayushman Bharat (PMJAY)", desc:"₹5 lakh health insurance per year for 10 crore+ poor families", url:"https://pmjay.gov.in/", icon:"🏥", tag:"in", cat:"insurance" },
+  { name:"New India Assurance", desc:"Government general insurance — vehicle, health, home & travel cover", url:"https://www.newindia.co.in/", icon:"🏢", tag:"in", cat:"insurance" },
+  { name:"United India Insurance", desc:"Public sector general insurer — motor, health and fire policies", url:"https://www.uiic.co.in/", icon:"🔵", tag:"in", cat:"insurance" },
+  { name:"Oriental Insurance", desc:"Government-owned general insurer — personal and commercial covers", url:"https://www.orientalinsurance.org.in/", icon:"🟠", tag:"in", cat:"insurance" },
+  { name:"National Insurance Company", desc:"Public sector general insurance — motor, health, marine & more", url:"https://www.nationalinsurance.nic.co.in/", icon:"🟢", tag:"in", cat:"insurance" },
+  { name:"IRDAI (Insurance Regulator)", desc:"Insurance Regulatory Authority — file complaints, check insurer info", url:"https://irdai.gov.in/", icon:"⚖️", tag:"in", cat:"insurance" },
+  { name:"Bima Bharosa (IRDAI Grievance)", desc:"Register insurance complaints and track resolution through IRDAI", url:"https://bimabharosa.irdai.gov.in/", icon:"📣", tag:"in", cat:"insurance" },
+  { name:"TN Chief Minister Insurance", desc:"Tamil Nadu CM's Comprehensive Health Insurance Scheme (CMCHIS)", url:"https://www.cmchistn.com/", icon:"🌿", tag:"tn", cat:"insurance" },
+  { name:"PM Jan Arogya (eCard)", desc:"Download Ayushman Bharat health card and check hospital list", url:"https://beneficiary.nha.gov.in/", icon:"💳", tag:"in", cat:"insurance" },
 ];
 
 // Build sector buttons
@@ -499,7 +517,7 @@ function render() {
   if (q || activeFilter !== "all") {
     content.innerHTML = `<div class="cards-grid">${filtered.map(cardHTML).join("")}</div>`;
   } else {
-    const catOrder = ["portals","id-docs","land-revenue","tax-finance","transport","education","utilities","welfare"];
+    const catOrder = ["portals","id-docs","land-revenue","tax-finance","transport","education","utilities","welfare","insurance"];
     content.innerHTML = catOrder.map(cat => {
       const items = filtered.filter(s => s.cat === cat);
       if (!items.length) return "";
